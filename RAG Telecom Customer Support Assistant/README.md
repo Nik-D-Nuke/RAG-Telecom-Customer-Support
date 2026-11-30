@@ -25,9 +25,33 @@ Python · LangChain · LangGraph · Hugging Face · ChromaDB · Groq API · Fast
 
 ## How to Run
 
+**1. Install dependencies**
+
 ```bash
 pip install -r requirements.txt
 ```
 
-Configure the required API keys and start the FastAPI application using Uvicorn.
+**2. Configure environment variables**
+
+Add your Groq API key and other required configurations to the `.env` file.
+
+**3. Run document ingestion (once)**
+
+```bash
+python ingestion.py
+```
+
+This processes the knowledge base documents, generates embeddings and stores them in ChromaDB.
+
+**4. Start the FastAPI application**
+
+```bash
+uvicorn main:app --reload
+```
+
+**5. Access the API documentation**
+
+Open `http://127.0.0.1:8000/docs` in your browser.
+
+
 
