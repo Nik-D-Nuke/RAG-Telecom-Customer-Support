@@ -1,57 +1,113 @@
-# Telecom RAG – Customer Support Assistant
+# Agentic RAG-Based Customer Support Assistant
 
-A Retrieval-Augmented Generation (RAG) application designed to answer telecom customer queries using information retrieved from a domain-specific knowledge base.
+## Project Overview
+
+An AI-powered customer support assistant built using Retrieval-Augmented Generation (RAG) and LangGraph. The system retrieves relevant information from a knowledge base and generates context-aware responses using a Large Language Model (LLM).
+
+It features conversational memory with persistent checkpointing, enabling users to maintain context across multiple interactions and application restarts.
 
 ## Key Features
 
-- Telecom document ingestion and processing
-- Text chunking and embedding generation
-- Semantic search using ChromaDB
-- Context-aware response generation using an LLM
-- LangGraph-based workflow orchestration
-- Conversational memory using checkpointing
-- FastAPI integration for API-based interaction
+- **Document Ingestion:** Load, process and split knowledge-base documents into manageable chunks.
+- **Semantic Search:** Generate embeddings and store document representations in ChromaDB for efficient similarity-based retrieval.
+- **Context-Aware Responses:** Retrieve relevant information and generate grounded responses using an LLM.
+- **LangGraph Workflow:** Orchestrate the retrieval and response-generation pipeline using a state-based graph architecture.
+- **Persistent Conversation Memory:** Maintain conversation history using LangGraph checkpointing and SQLite.
+- **REST API:** Expose the RAG pipeline through FastAPI endpoints.
+- **Interactive Interface:** Provide a user-friendly chat interface using Streamlit.
 
 ## Tech Stack
 
-Python · LangChain · LangGraph · Hugging Face · ChromaDB · Groq API · FastAPI
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| LLM Framework | LangChain |
+| Workflow Orchestration | LangGraph |
+| LLM Provider | Groq API |
+| Embeddings | Hugging Face |
+| Embedding Model | all-MiniLM-L6-v2 |
+| Vector Database | ChromaDB |
+| Backend | FastAPI |
+| Frontend | Streamlit |
+| Persistent Storage | SQLite |
+| Data Validation | Pydantic |
+
+## System Architecture
+
+1. **Document Ingestion:** Documents are loaded, cleaned and divided into chunks.
+2. **Embedding Generation:** Hugging Face embedding models convert document chunks into vector representations.
+3. **Vector Storage:** Embeddings are stored in ChromaDB.
+4. **Retrieval:** Relevant document chunks are retrieved based on semantic similarity.
+5. **Response Generation:** Groq-hosted LLM generates responses using retrieved context and conversation history.
+6. **Memory Management:** LangGraph checkpointing with SQLite maintains persistent conversation state.
+7. **Application Layer:** FastAPI handles backend requests, while Streamlit provides the interactive frontend.
 
 ## Project Structure
 
-- `rag_pipeline.py` – RAG pipeline and LangGraph workflow
-- `ingestion.py` – Document loading, chunking and vector storage
-- `documents/` – Telecom customer-support knowledge base
-- `requirements.txt` – Project dependencies
+```text
+RAG_Project/
+│
+├── documents/
+├── chroma/
+│
+├── ingestion.py
+├── rag_pipeline.py
+├── main.py
+├── app.py
+│
+├── requirements.txt
+├── .env
+└── README.md
+```
 
-## How to Run
+## Installation & Setup
 
-**1. Install dependencies**
+**1. Clone the repository**
+
+```bash
+git clone <repository-url>
+cd RAG_Project
+```
+
+**2. Create and activate a virtual environment**
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+**3. Install dependencies**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-**2. Configure environment variables**
+**4. Configure environment variables**
 
-Add your Groq API key and other required configurations to the `.env` file.
+Create a `.env` file and add your Groq API key:
 
-**3. Run document ingestion (once)**
-
-```bash
-python ingestion.py
+```env
+GROQ_API_KEY=your_api_key_here
 ```
 
-This processes the knowledge base documents, generates embeddings and stores them in ChromaDB.
+**5. Run the application**
 
-**4. Start the FastAPI application**
+Start the FastAPI backend:
 
 ```bash
-uvicorn main:app --reload
+python -m uvicorn main:app --reload
 ```
 
-**5. Access the API documentation**
+Start the Streamlit frontend in another terminal:
 
-Open `http://127.0.0.1:8000/docs` in your browser.
+```bash
+streamlit run app.py
+```
 
+## Future Improvements
 
+- Enhanced retrieval strategies and evaluation.
+- Improved response quality and relevance.
+- Additional knowledge-base integrations.
+- Advanced agentic workflows.
 
